@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-115014-E1AA-hanna-a386666-cubic-substitution-mod-three",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{m\\ge 1}a(m)x^m\\in\\mathbb Z[[x]]$ be the ordinary generating series of OEIS A386666, normalized by $a(1)=1$ and defined by the formal identity\n$$A(x)^2=A\\!\\left(x^2+4A(x)^3\\right).$$\nLet $p(n)=\\mathrm{A039966}(n)$ count partitions of $n$ into distinct powers of $3$, including $3^0$ among the allowable powers.\n\nIs it true that for every integer $n>0$,\n$$a(3n)\\equiv 2a(3n+1)\\equiv a(3n+2)\\equiv 2p(n)\\pmod 3\\;?$$",
+          "title": "Hanna’s mod-3 conjecture for OEIS A386666",
+          "value": "The conjecture determines the three coefficient residues at indices 3n, 3n+1 and 3n+2 from the presence of a digit 2 in the ternary expansion of n."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{m\\ge 1}a(m)x^m\\in\\mathbb Z[[x]]$ 为 OEIS A386666 的普通生成级数，满足归一化条件 $a(1)=1$ 和形式恒等式\n$$A(x)^2=A\\!\\left(x^2+4A(x)^3\\right).$$\n令 $p(n)=\\mathrm{A039966}(n)$ 为把 $n$ 分拆成互不相同的 $3$ 的幂的方法数，其中允许使用 $3^0$。\n\n对每个正整数 $n$，是否都有\n$$a(3n)\\equiv 2a(3n+1)\\equiv a(3n+2)\\equiv 2p(n)\\pmod 3\\;?$$",
+          "title": "Hanna 关于 OEIS A386666 的模 3 同余猜想",
+          "value": "该猜想根据 n 的三进制展开是否含有数位 2，确定下标 3n、3n+1、3n+2 处三个系数的模 3 余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A386666, second paragraph of COMMENTS, beginning “Conjecture: a(3*n) (mod 3)”. The normalization and cubic substitution are specified by OFFSET, FORMULA (1.a), and the opening generating series in EXAMPLE.",
+        "path": "README.md",
+        "prior_credit": "The conjecture is recorded in Paul D. Hanna’s OEIS entry. At the cited TrureTuring revision, generating_equation and generating_unique identify the normalized integer series, and hanna_conjecture proves the three congruences for all positive indices.",
+        "revision": "140f79cbdd87e90b6a798599769d074f2fb29219",
+        "sha256": "1b6ca6aeb222a428755550a84370549c5c0de0ea0464e277a7120f2669d693ec"
+      },
+      "state": "preparing",
+      "target_digest": "ccfe1110f708472f6241b7d5bdb194d0739af4d2565d1ddfdcd4f679f02744b4"
+    }
+  }
 }
