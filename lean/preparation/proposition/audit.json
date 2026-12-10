@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is fixed as a coefficient, and degree one is the leading term. The eventual residue statement has a separate positive index.",
+      "clause": "normalized-series",
+      "conclusion": "The normalization picks the series whose three residues the question addresses. The same normalization precedes all three conjuncts.",
+      "definitions": "In the ordinary series A, a(k) is the coefficient of x to the k, and evaluation at zero is the constant coefficient.",
+      "dependencies": "The coefficient interpretation uses PowerSeries over the integers. Identifying all normalized inputs with the OEIS series uses generating_unique.",
+      "hypotheses": "The sum begins at degree one, so the constant coefficient is zero. The listed leading term x sets the coefficient of degree one to one.",
+      "nonvacuity": "The fixed upstream generating_equation is an existence witness with both coefficients normalized as required and with the cubic equation.",
+      "quantifiers": "Lean takes every integer formal power series, then restricts it by the normalization and substitution hypotheses.",
+      "scope_and_credit": "OEIS A386666 gives the indexing, the series and its leading coefficients. TrureTuring supplies the formal existence and uniqueness declarations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner series starts in degree two, since X squared has coefficient one there and A cubed starts in degree three.",
+      "clause": "formal-cubic-substitution",
+      "conclusion": "The premise preserves the source equality with A squared on the left, and retains both exponents and the factor four on the right.",
+      "definitions": "PowerSeries.X is the formal variable. The displayed right side substitutes X squared plus four times A cubed into the outer series A.",
+      "dependencies": "The substitution uses PowerSeries.subst. The zero constant coefficient of the inner expression makes each outer coefficient sum finite degree by degree.",
+      "hypotheses": "Because A has zero constant coefficient, the inner series has zero constant coefficient too, so the composition is formal over the integers.",
+      "nonvacuity": "The fixed upstream generating_equation exhibits a normalized integer series satisfying this exact substitution relation.",
+      "quantifiers": "The cubic substitution applies to the same arbitrary normalized A introduced before the quantification over indices.",
+      "scope_and_credit": "The equality is Hanna’s FORMULA (1.a) for A386666. The signed Catalan comparison and the A386667 equation have different substitutions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty partition has count one at zero. Exponent zero is used at n equals one, while n equals two has a forbidden digit.",
+      "clause": "partition-count",
+      "conclusion": "Digits of a natural number in base three are zero, one or two. The Lean test excludes two and returns the exact partition count.",
+      "definitions": "A partition into distinct powers gives ternary digits zero or one, with a digit one selecting precisely the corresponding power of three.",
+      "dependencies": "OEIS A039966 supplies the combinatorial meaning. Standard uniqueness of ternary expansion justifies the digit test, whose Lean definition uses Nat.digits.",
+      "hypotheses": "Unordered parts are distinct, and exponent zero is allowed. Uniqueness of base-three expansion makes the count at most one.",
+      "nonvacuity": "The inputs one and two realize count one and count zero respectively, so the test represents both possible counts.",
+      "quantifiers": "The auxiliary count is defined on every natural number. The congruence quantifier uses its value at each positive natural number.",
+      "scope_and_credit": "The A039966 count is the one cited in Hanna’s COMMENTS. The digit predicate here is definitionally the same as the fixed TrureTuring predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admitted parameter is one and its coefficient indices are three, four and five. No residue claim at n equals zero is formalized.",
+      "clause": "positive-index",
+      "conclusion": "The implication has the three residue comparisons in its scope, so all three are asserted for each positive n.",
+      "definitions": "The indices 3n, 3n+1 and 3n+2 are all natural coefficient indices, taken at the same index parameter n.",
+      "dependencies": "The integer and natural formulations quantify over the same positive indices, and the upstream proof has the identical premise 0 < n.",
+      "hypotheses": "Positivity concerns n and applies together with the three premises on A. There are no further digit or parity restrictions on n.",
+      "nonvacuity": "For the normalized series supplied upstream, every positive natural number is admissible, including the first index one.",
+      "quantifiers": "The source says for every integer n greater than zero. Lean ranges over naturals with the explicit condition 0 < n.",
+      "scope_and_credit": "The phrase for n greater than zero is in Hanna’s second COMMENTS paragraph. The question is recorded in its affirmative direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equals one this is a(3). The example coefficient 11 has residue two, matching twice the count.",
+      "clause": "residue-3n",
+      "conclusion": "The first conjunct equates the remainder of a(3n) with the remainder of twice the partition count, as the source asserts.",
+      "definitions": "The first term has coefficient index 3n and no prefactor. Both its remainder and the common remainder are taken in the integers.",
+      "dependencies": "Equality of integer remainders at the positive modulus three is congruence. The common count is zero or one, so twice that count already lies in the residue range.",
+      "hypotheses": "The zero constant term, unit linear coefficient, and stated cubic equation are the only series premises, together with positivity of n.",
+      "nonvacuity": "The normalized series exists by generating_equation. The target therefore demands a residue equality on actual coefficients for every positive index.",
+      "quantifiers": "This residue comparison is asserted for every n greater than zero in the same normalized integer power series A.",
+      "scope_and_credit": "This is one comparison within Hanna’s A386666 conjecture. The fixed hanna_conjecture supplies this comparison as part of the complete conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equals one the example coefficient 76 gives residue two after doubling, as the middle term requires.",
+      "clause": "residue-3n-plus-one",
+      "conclusion": "The middle conjunct equates the remainder of 2a(3n+1) with the remainder of twice the partition count.",
+      "definitions": "The middle term multiplies the coefficient of degree 3n+1 by two before taking its integer remainder, preserving the placement of the source multiplier.",
+      "dependencies": "Equality of integer remainders at the positive modulus three is congruence. The common count is zero or one, so twice that count already lies in the residue range.",
+      "hypotheses": "The zero constant term, unit linear coefficient, and stated cubic equation are the only series premises, together with positivity of n.",
+      "nonvacuity": "The normalized series exists by generating_equation. The target therefore demands a residue equality on actual coefficients for every positive index.",
+      "quantifiers": "This residue comparison is asserted for every n greater than zero in the same normalized integer power series A.",
+      "scope_and_credit": "This is one comparison within Hanna’s A386666 conjecture. The fixed hanna_conjecture supplies this comparison as part of the complete conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equals one the example coefficient 593 has residue two. No index zero conclusion is needed.",
+      "clause": "residue-3n-plus-two",
+      "conclusion": "The last conjunct compares a(3n+2) to twice the same partition count modulo three, completing the chain.",
+      "definitions": "The last coefficient is at degree 3n+2 and remains unscaled. The common right side casts the natural count into the integers before doubling.",
+      "dependencies": "Equality of integer remainders at the positive modulus three is congruence. The common count is zero or one, so twice that count already lies in the residue range.",
+      "hypotheses": "The zero constant term, unit linear coefficient, and stated cubic equation are the only series premises, together with positivity of n.",
+      "nonvacuity": "The normalized series exists by generating_equation. The target therefore demands a residue equality on actual coefficients for every positive index.",
+      "quantifiers": "This residue comparison is asserted for every n greater than zero in the same normalized integer power series A.",
+      "scope_and_credit": "This is one comparison within Hanna’s A386666 conjecture. The fixed hanna_conjecture supplies this comparison as part of the complete conjunction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30f76776e22dca7968703c254c9e9bd94e6524c6bcc5650320ebf09f7b22bf5c",
+  "repository": "lean4human/L4H-20261210-115014-E1AA-hanna-a386666-cubic-substitution-mod-three",
+  "reviewer_operation": "site-review-t6GLJE4oNJjrzxyyXoD-Hfn-BvNpwz1xCfz0Le4GxtE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second COMMENTS paragraph of OEIS A386666 gives all three comparisons, the positive-index bound and the meaning of A039966. FORMULA (1.a) gives the cubic substitution, and OFFSET and the opening EXAMPLE confirm the zero constant and unit linear coefficients. The frozen English statement and the accepted Chinese translation preserve this entire positive proposition. The digit criterion counts the same partitions by uniqueness of ternary digits, and each member of the chain is compared to one common remainder in Lean. The square-root integrality observation in EXAMPLE makes a separate claim with its own locator.",
+  "source_digest": "1b6ca6aeb222a428755550a84370549c5c0de0ea0464e277a7120f2669d693ec",
+  "target_id": "proposition"
+}
