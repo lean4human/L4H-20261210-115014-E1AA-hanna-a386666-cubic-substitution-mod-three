@@ -24,6 +24,30 @@
           "value": "该猜想根据 n 的三进制展开是否含有数位 2，确定下标 3n、3n+1、3n+2 处三个系数的模 3 余数。"
         }
       },
+      "review": {
+        "boundary_cases": "Degrees zero and one are specified by normalization. The residue claim starts with n equal to one, and the partition definition allows the power three to the zeroth power.",
+        "correspondence": {
+          "conclusion": "The coefficients at degrees 3n and 3n+2 and twice the coefficient at degree 3n+1 have the same remainder as twice the count for n.",
+          "correspondence": "The congruence chain is equivalent to three equalities to a common integer remainder. The fixed existence and uniqueness declarations identify the universally quantified normalized series with A386666.",
+          "definitions": "The coefficient a(k) is that of degree k in A. A039966(n) counts partitions into distinct powers of three, encoded by the ternary digits of n avoiding two.",
+          "hypotheses": "The series is integral, has zero constant coefficient and unit linear coefficient, and satisfies formal substitution into X squared plus four times A cubed.",
+          "reviewer": "site-review-t6GLJE4oNJjrzxyyXoD-Hfn-BvNpwz1xCfz0Le4GxtE",
+          "scope": "This target covers the complete COMMENTS congruence conjecture. The EXAMPLE observation about the integrality of the normalized square root of xA(x) is a separate question.",
+          "source_statement": "OEIS A386666 COMMENTS paragraph two asks for a single mod-three chain at every positive index. FORMULA (1.a) and the opening EXAMPLE fix the generating series."
+        },
+        "dependencies": "The target imports Mathlib for power series, substitution, natural digits and integer remainders. The proposed solution imports the fixed TrureTuring module for normalization uniqueness and the residue theorem.",
+        "domains": "The series has integer coefficients. Its coefficient indices and the partition count are natural numbers, with n restricted to positive naturals in the result.",
+        "evidence": {
+          "audit_sha256": "5954809c057551181adb4adcf0d7052640a49975960ee0ed4241547d33c8601d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30f76776e22dca7968703c254c9e9bd94e6524c6bcc5650320ebf09f7b22bf5c"
+        },
+        "nonvacuity": "The fixed upstream generating_equation supplies a normalized integral series with the cubic equation, and generating_unique shows that every normalized input is that series.",
+        "preparer": "site-publication-140f79cbdd87e90b6a798599769d074f2fb29219",
+        "reviewer": "site-review-t6GLJE4oNJjrzxyyXoD-Hfn-BvNpwz1xCfz0Le4GxtE",
+        "source_sha256": "1b6ca6aeb222a428755550a84370549c5c0de0ea0464e277a7120f2669d693ec",
+        "target_digest": "ccfe1110f708472f6241b7d5bdb194d0739af4d2565d1ddfdcd4f679f02744b4"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "140f79cbdd87e90b6a798599769d074f2fb29219",
         "sha256": "1b6ca6aeb222a428755550a84370549c5c0de0ea0464e277a7120f2669d693ec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ccfe1110f708472f6241b7d5bdb194d0739af4d2565d1ddfdcd4f679f02744b4"
     }
   }

@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The series has $A(0)=0$ and $a(1)=1$. The substitution is formal over $\\mathbb Z$.",
+      "id": "normalized-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    PowerSeries.coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)^2=A\\!\\left(x^2+4A(x)^3\\right).$$",
+      "id": "formal-cubic-substitution",
+      "lean_fragment": "A ^ 2 = A.subst (PowerSeries.X ^ 2 + 4 * A ^ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p(n)=\\mathrm{A039966}(n)$ count partitions of $n$ into distinct powers of $3$, including $3^0$ among the allowable powers.",
+      "id": "partition-count",
+      "lean_fragment": "def a386666DistinctPowersOfThree (n : ℕ) : ℕ :=\n  if (Nat.digits 3 n).all (· != 2) then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer $n>0$,\n$$a(3n)\\equiv 2a(3n+1)\\equiv a(3n+2)\\equiv 2p(n)\\pmod 3\\;?$$",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n      PowerSeries.coeff (3 * n) A % 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer $n>0$,\n$$a(3n)\\equiv 2a(3n+1)\\equiv a(3n+2)\\equiv 2p(n)\\pmod 3\\;?$$",
+      "id": "residue-3n",
+      "lean_fragment": "PowerSeries.coeff (3 * n) A % 3 =\n        (2 * (a386666DistinctPowersOfThree n : ℤ)) % 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer $n>0$,\n$$a(3n)\\equiv 2a(3n+1)\\equiv a(3n+2)\\equiv 2p(n)\\pmod 3\\;?$$",
+      "id": "residue-3n-plus-one",
+      "lean_fragment": "(2 * PowerSeries.coeff (3 * n + 1) A) % 3 =\n        (2 * (a386666DistinctPowersOfThree n : ℤ)) % 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer $n>0$,\n$$a(3n)\\equiv 2a(3n+1)\\equiv a(3n+2)\\equiv 2p(n)\\pmod 3\\;?$$",
+      "id": "residue-3n-plus-two",
+      "lean_fragment": "PowerSeries.coeff (3 * n + 2) A % 3 =\n        (2 * (a386666DistinctPowersOfThree n : ℤ)) % 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-140f79cbdd87e90b6a798599769d074f2fb29219",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the three residue equalities for every positive index and every normalized solution of the cubic equation.",
+      "credit": "Paul D. Hanna is credited in OEIS A386666, whose AUTHOR field dates the entry to September 7, 2025. TrureTuring separately supplies the cited formal proof.",
+      "motivation": "The cubic substitution defines an integer generating series whose coefficients in each block of three are predicted by a ternary partition count.",
+      "statement": "Let $A(x)=\\sum_{m\\ge 1}a(m)x^m\\in\\mathbb Z[[x]]$ be the ordinary generating series of OEIS A386666, normalized by $a(1)=1$ and defined by the formal identity\n$$A(x)^2=A\\!\\left(x^2+4A(x)^3\\right).$$\nLet $p(n)=\\mathrm{A039966}(n)$ count partitions of $n$ into distinct powers of $3$, including $3^0$ among the allowable powers.\n\nIs it true that for every integer $n>0$,\n$$a(3n)\\equiv 2a(3n+1)\\equiv a(3n+2)\\equiv 2p(n)\\pmod 3\\;?$$",
+      "title": "Hanna’s mod-3 conjecture for OEIS A386666"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每个满足归一化条件和复合等式的级数及每个正整数下标，保留原猜想的三条余数等式。",
+      "credit": "原猜想见 Paul D. Hanna 署名的 OEIS A386666，AUTHOR 栏所列日期为 2025 年 9 月 7 日。固定版本的形式化解答归于 TrureTuring。",
+      "motivation": "三次复合方程确定一个整系数形式幂级数。猜想用互不相同的三的幂的分拆数，预测每组三个系数的模三余数。",
+      "statement": "设 $A(x)=\\sum_{m\\ge 1}a(m)x^m\\in\\mathbb Z[[x]]$ 为 OEIS A386666 的普通生成级数，满足归一化条件 $a(1)=1$ 和形式恒等式\n$$A(x)^2=A\\!\\left(x^2+4A(x)^3\\right).$$\n令 $p(n)=\\mathrm{A039966}(n)$ 为把 $n$ 分拆成互不相同的 $3$ 的幂的方法数，其中允许使用 $3^0$。\n\n对每个正整数 $n$，是否都有\n$$a(3n)\\equiv 2a(3n+1)\\equiv a(3n+2)\\equiv 2p(n)\\pmod 3\\;?$$",
+      "title": "Hanna 关于 OEIS A386666 的模 3 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115014-E1AA-hanna-a386666-cubic-substitution-mod-three",
+  "review_scope": {
+    "boundary_cases": "Degrees zero and one are specified by normalization. The residue claim starts with n equal to one, and the partition definition allows the power three to the zeroth power.",
+    "correspondence": {
+      "conclusion": "The coefficients at degrees 3n and 3n+2 and twice the coefficient at degree 3n+1 have the same remainder as twice the count for n.",
+      "correspondence": "The congruence chain is equivalent to three equalities to a common integer remainder. The fixed existence and uniqueness declarations identify the universally quantified normalized series with A386666.",
+      "definitions": "The coefficient a(k) is that of degree k in A. A039966(n) counts partitions into distinct powers of three, encoded by the ternary digits of n avoiding two.",
+      "hypotheses": "The series is integral, has zero constant coefficient and unit linear coefficient, and satisfies formal substitution into X squared plus four times A cubed.",
+      "reviewer": "site-review-t6GLJE4oNJjrzxyyXoD-Hfn-BvNpwz1xCfz0Le4GxtE",
+      "scope": "This target covers the complete COMMENTS congruence conjecture. The EXAMPLE observation about the integrality of the normalized square root of xA(x) is a separate question.",
+      "source_statement": "OEIS A386666 COMMENTS paragraph two asks for a single mod-three chain at every positive index. FORMULA (1.a) and the opening EXAMPLE fix the generating series."
+    },
+    "dependencies": "The target imports Mathlib for power series, substitution, natural digits and integer remainders. The proposed solution imports the fixed TrureTuring module for normalization uniqueness and the residue theorem.",
+    "domains": "The series has integer coefficients. Its coefficient indices and the partition count are natural numbers, with n restricted to positive naturals in the result.",
+    "nonvacuity": "The fixed upstream generating_equation supplies a normalized integral series with the cubic equation, and generating_unique shows that every normalized input is that series.",
+    "preparer": "site-publication-140f79cbdd87e90b6a798599769d074f2fb29219",
+    "reviewer": "site-review-t6GLJE4oNJjrzxyyXoD-Hfn-BvNpwz1xCfz0Le4GxtE",
+    "source_sha256": "1b6ca6aeb222a428755550a84370549c5c0de0ea0464e277a7120f2669d693ec",
+    "target_digest": "ccfe1110f708472f6241b7d5bdb194d0739af4d2565d1ddfdcd4f679f02744b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A386666, second paragraph of COMMENTS, beginning “Conjecture: a(3*n) (mod 3)”. The normalization and cubic substitution are specified by OFFSET, FORMULA (1.a), and the opening generating series in EXAMPLE.",
+    "path": "README.md",
+    "prior_credit": "The conjecture is recorded in Paul D. Hanna’s OEIS entry. At the cited TrureTuring revision, generating_equation and generating_unique identify the normalized integer series, and hanna_conjecture proves the three congruences for all positive indices.",
+    "revision": "140f79cbdd87e90b6a798599769d074f2fb29219",
+    "sha256": "1b6ca6aeb222a428755550a84370549c5c0de0ea0464e277a7120f2669d693ec"
+  },
+  "source_digest": "1b6ca6aeb222a428755550a84370549c5c0de0ea0464e277a7120f2669d693ec",
+  "sources": {
+    "README.md": {
+      "sha256": "1b6ca6aeb222a428755550a84370549c5c0de0ea0464e277a7120f2669d693ec"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The number of partitions into distinct powers of three, computed from ternary digits. -/\ndef a386666DistinctPowersOfThree (n : ℕ) : ℕ :=\n  if (Nat.digits 3 n).all (· != 2) then 1 else 0\n\n/-- The three congruences for the normalized integer series in OEIS A386666. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    PowerSeries.coeff 1 A = 1 →\n    A ^ 2 = A.subst (PowerSeries.X ^ 2 + 4 * A ^ 3) →\n    ∀ n : ℕ, 0 < n →\n      PowerSeries.coeff (3 * n) A % 3 =\n        (2 * (a386666DistinctPowersOfThree n : ℤ)) % 3 ∧\n      (2 * PowerSeries.coeff (3 * n + 1) A) % 3 =\n        (2 * (a386666DistinctPowersOfThree n : ℤ)) % 3 ∧\n      PowerSeries.coeff (3 * n + 2) A % 3 =\n        (2 * (a386666DistinctPowersOfThree n : ℤ)) % 3\n",
+    "state": "preparing",
+    "target_digest": "ccfe1110f708472f6241b7d5bdb194d0739af4d2565d1ddfdcd4f679f02744b4"
+  },
+  "target_id": "proposition"
+}
